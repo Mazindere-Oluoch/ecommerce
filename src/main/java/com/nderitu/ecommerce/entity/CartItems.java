@@ -1,7 +1,14 @@
 package com.nderitu.ecommerce.entity;
 
-import com.nderitu.ecommerce.dto.CartItemsDto;
-import jakarta.persistence.*;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToOne;
+import jakarta.persistence.Table;
 import lombok.Data;
 import org.hibernate.annotations.OnDelete;
 import org.hibernate.annotations.OnDeleteAction;
@@ -9,43 +16,30 @@ import org.hibernate.annotations.OnDeleteAction;
 import java.math.BigDecimal;
 
 @Entity
-@Table(name="cart_items") // Change table name to match PostgreSQL conventions
+@Table(name = "cart_items")
 @Data
 public class CartItems {
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     private BigDecimal price;
 
-    private Integer quantity; // Change data type to Integer for better compatibility with PostgreSQL
+    private Integer quantity;
 
-    @ManyToOne(fetch = FetchType.LAZY, optional=false)
-    @JoinColumn(name="product_id", nullable = false)
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "product_id", nullable = false)
     @OnDelete(action = OnDeleteAction.CASCADE)
     private Product product;
 
-    @ManyToOne(fetch = FetchType.LAZY, optional=false)
-    @JoinColumn(name="user_id", nullable = false)
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "user_id", nullable = false)
     @OnDelete(action = OnDeleteAction.CASCADE)
     private User user;
 
     @OneToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name="order_id")
+    @JoinColumn(name = "order_id")
     private Order order;
 
-    public CartItemsDto getCartDto(){
-        CartItemsDto cartItemsDto = new CartItemsDto();
 
-        cartItemsDto.setId(id);
-        cartItemsDto.setPrice(price);
-        cartItemsDto.setProductId(product.getId());
-        cartItemsDto.setQuantity(Long.valueOf(quantity));
-        cartItemsDto.setUserId(user.getId());
-        cartItemsDto.setProductName(product.getName());
-        cartItemsDto.setReturnedImg(product.getImg());
-
-        return cartItemsDto;
-    }
 }

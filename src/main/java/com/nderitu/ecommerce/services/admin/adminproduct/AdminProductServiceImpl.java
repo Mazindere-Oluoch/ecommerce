@@ -6,13 +6,11 @@ import com.nderitu.ecommerce.entity.Product;
 import com.nderitu.ecommerce.repository.CategoryRepository;
 import com.nderitu.ecommerce.repository.ProductRepository;
 import lombok.RequiredArgsConstructor;
-import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 import java.io.IOException;
 import java.util.List;
 import java.util.Optional;
-import java.util.logging.Logger;
 import java.util.stream.Collectors;
 
 @Service
@@ -27,7 +25,7 @@ public class AdminProductServiceImpl implements AdminProductService {
 
         Product product = new Product();
 
-        product.setName(productDto.getName());
+        product.setProductName(productDto.getName());
         product.setDescription(productDto.getDescription());
         product.setPrice(productDto.getPrice());
         product.setImg(productDto.getImg().getBytes());
@@ -81,7 +79,7 @@ public class AdminProductServiceImpl implements AdminProductService {
 
             Product product = optionalProduct.get();
 
-            product.setName(productDto.getName());
+            product.setProductName(productDto.getName());
             product.setPrice(productDto.getPrice());
             product.setDescription(productDto.getDescription());
             product.setCategory(optionalCategory.get());

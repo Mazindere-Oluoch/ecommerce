@@ -38,7 +38,7 @@ public class ReviewServiceImpl implements ReviewService{
                 //            setting the product details
 
                 productDto.setId(cartItems.getProduct().getId());
-                productDto.setName(cartItems.getProduct().getName());
+                productDto.setName(cartItems.getProduct().getProductName());
                 productDto.setPrice(cartItems.getPrice());
                 productDto.setQuantity(Long.valueOf(cartItems.getQuantity()));
 
