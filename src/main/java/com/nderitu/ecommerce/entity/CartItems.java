@@ -7,6 +7,9 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 import lombok.Data;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 import org.hibernate.annotations.OnDelete;
 import org.hibernate.annotations.OnDeleteAction;
 
@@ -14,8 +17,11 @@ import java.math.BigDecimal;
 
 @Entity
 @Table(name = "cart_items")
-@Data
-public class CartItems {
+@Getter
+@Setter
+@NoArgsConstructor
+
+public class CartItems extends BaseEntity {
     private BigDecimal price;
 
     private Integer quantity;

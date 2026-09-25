@@ -17,8 +17,6 @@ import lombok.Setter;
 @NoArgsConstructor
 
 public class User extends BaseEntity {
-
-
     @Column(nullable = false, length = 100, unique = true)
     private String email;
 

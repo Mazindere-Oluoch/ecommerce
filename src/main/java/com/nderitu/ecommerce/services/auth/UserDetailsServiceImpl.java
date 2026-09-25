@@ -1,4 +1,4 @@
-package com.nderitu.ecommerce.services.jwt;
+package com.nderitu.ecommerce.services.auth;
 
 import com.nderitu.ecommerce.entity.User;
 import com.nderitu.ecommerce.repository.UserRepository;
