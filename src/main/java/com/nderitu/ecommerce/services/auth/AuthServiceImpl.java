@@ -42,7 +42,7 @@ public class AuthServiceImpl implements AuthService{
         order.setTotalAmount(BigDecimal.ZERO);
         order.setDiscount(BigDecimal.ZERO);
         order.setUser(createdUser);
-        order.setOrderStatus(OrderStatus.Pending);
+        order.setOrderStatus(OrderStatus.PENDING);
         orderRepository.save(order);
 
         UserDto userDto = new UserDto();

@@ -38,7 +38,7 @@ public class CartServiceImpl implements CartService {
 
     public ResponseEntity<?> addProductToCart(AddProductInCartDto addProductInCartDto) {
 
-        Order activeOrder = orderRepository.findByUserIdAndOrderStatus(addProductInCartDto.getUserId(), OrderStatus.Pending); //getting the current active order
+        Order activeOrder = orderRepository.findByUserIdAndOrderStatus(addProductInCartDto.getUserId(), OrderStatus.PENDING); //getting the current active order
 
             // Check if activeOrder is null before proceeding
             if (activeOrder == null) {
@@ -48,7 +48,7 @@ public class CartServiceImpl implements CartService {
                         .orElseThrow(() -> new RuntimeException("User not found"));
                 activeOrder = new Order();
                 activeOrder.setUser(user);
-                activeOrder.setOrderStatus(OrderStatus.Pending);
+                activeOrder.setOrderStatus(OrderStatus.PENDING);
                 activeOrder.setAmount(BigDecimal.ZERO);
                 activeOrder.setTotalAmount(BigDecimal.ZERO);
                 activeOrder.setDiscount(BigDecimal.ZERO);
@@ -91,7 +91,7 @@ public class CartServiceImpl implements CartService {
 
     public OrderDto getCartByUserId(Long userId) {
 //        get the current active order
-        Order activeOrder = orderRepository.findByUserIdAndOrderStatus(userId, OrderStatus.Pending);
+        Order activeOrder = orderRepository.findByUserIdAndOrderStatus(userId, OrderStatus.PENDING);
         List<CartItemsDto> cartItemsDtoList = activeOrder.getCartItems().stream().map(CartItems::getCartDto).collect(Collectors.toList());
 
         OrderDto orderDto = new OrderDto();
@@ -112,7 +112,7 @@ public class CartServiceImpl implements CartService {
     }
 
     public OrderDto applyCoupon(Long userId, String code) {
-        Order activeOrder = orderRepository.findByUserIdAndOrderStatus(userId, OrderStatus.Pending);
+        Order activeOrder = orderRepository.findByUserIdAndOrderStatus(userId, OrderStatus.PENDING);
         Coupon coupon = couponRepository.findByCode(code).orElseThrow(() -> new ValidationException("Coupon not found"));
 
         if (couponIsExpired(coupon)) {
@@ -143,7 +143,7 @@ public class CartServiceImpl implements CartService {
 
     public OrderDto increaseProductQuantity(AddProductInCartDto addProductInCartDto) {
 
-        Order activeOrder = orderRepository.findByUserIdAndOrderStatus(addProductInCartDto.getUserId(), OrderStatus.Pending);
+        Order activeOrder = orderRepository.findByUserIdAndOrderStatus(addProductInCartDto.getUserId(), OrderStatus.PENDING);
         Optional<Product> optionalProduct = productRepository.findById(addProductInCartDto.getProductId());
 
 //        getting the cart item
@@ -183,7 +183,7 @@ public class CartServiceImpl implements CartService {
     }
     public OrderDto decreaseProductQuantity(AddProductInCartDto addProductInCartDto) {
 
-        Order activeOrder = orderRepository.findByUserIdAndOrderStatus(addProductInCartDto.getUserId(), OrderStatus.Pending);
+        Order activeOrder = orderRepository.findByUserIdAndOrderStatus(addProductInCartDto.getUserId(), OrderStatus.PENDING);
         Optional<Product> optionalProduct = productRepository.findById(addProductInCartDto.getProductId());
 
         Optional<CartItems> optionalCartItem = cartItemsRepository.findByProductIdAndOrderIdAndUserId(
@@ -223,7 +223,7 @@ public class CartServiceImpl implements CartService {
     //    placing the order
     public OrderDto placeOrder(PlaceOrderDto placeOrderDto) {
 //        getting the active order of the user
-        Order activeOrder = orderRepository.findByUserIdAndOrderStatus(placeOrderDto.getUserId(), OrderStatus.Pending);
+        Order activeOrder = orderRepository.findByUserIdAndOrderStatus(placeOrderDto.getUserId(), OrderStatus.PENDING);
 //getting the user
         Optional<User> optionalUser = userRepository.findById(placeOrderDto.getUserId());
         if (optionalUser.isPresent()) {
@@ -231,7 +231,7 @@ public class CartServiceImpl implements CartService {
             activeOrder.setOrderDescription(placeOrderDto.getOrderDescription());
             activeOrder.setAddress(placeOrderDto.getAddress());
             activeOrder.setDate(new Date());
-            activeOrder.setOrderStatus(OrderStatus.Placed);
+            activeOrder.setOrderStatus(OrderStatus.PLACED);
             activeOrder.setTrackingId(UUID.randomUUID());
 
             orderRepository.save(activeOrder);
@@ -241,7 +241,7 @@ public class CartServiceImpl implements CartService {
             order.setTotalAmount(BigDecimal.ZERO);
             order.setDiscount(BigDecimal.ZERO);
             order.setUser(optionalUser.get());
-            order.setOrderStatus(OrderStatus.Pending);
+            order.setOrderStatus(OrderStatus.PENDING);
             orderRepository.save(order);
 
             return activeOrder.getOrderDto(); //converts the active order into the Dto
@@ -253,8 +253,8 @@ public class CartServiceImpl implements CartService {
     public List<OrderDto> getMyPlacedOrders(Long userId){
 
         return orderRepository.findByUserIdAndOrderStatusIn(userId,
-                List.of(OrderStatus.Placed,OrderStatus.Shipped,
-                        OrderStatus.Delivered)).stream().map(Order::getOrderDto).collect(Collectors.toList());
+                List.of(OrderStatus.PLACED,OrderStatus.SHIPPED,
+                        OrderStatus.DELIVERED)).stream().map(Order::getOrderDto).collect(Collectors.toList());
 
     }
 

@@ -1,25 +1,39 @@
 package com.nderitu.ecommerce.entity;
 
-import jakarta.persistence.*;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 import lombok.Data;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 import java.math.BigDecimal;
-import java.util.Date;
+import java.time.LocalDate;
 
 @Entity
-@Data
+@Getter
+@Setter
+@NoArgsConstructor
 @Table(name ="coupons")
-public class Coupon {
-
+public class Coupon extends BaseEntity { //internal coupon name & customer facing coupon code
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private String name;
+    @Column(name = "coupon_name", nullable = false, length = 100)
+    private String couponName;
 
-    private String code;
+    @Column(name = "coupon_code", nullable = false, length = 100)
+    private String couponCode;
 
-    private BigDecimal discount; //it will be in %
+    @Column(name = "percentage_discount", nullable = false, precision = 5, scale = 2)
+    private BigDecimal percentageDiscount;
 
-    private Date expirationDate;
+    @Column(name = "expiry_date")
+    private LocalDate expiryDate;
 }
