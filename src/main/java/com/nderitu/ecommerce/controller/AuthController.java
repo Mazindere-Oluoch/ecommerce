@@ -1,9 +1,8 @@
 package com.nderitu.ecommerce.controller;
 
-import com.fasterxml.jackson.databind.util.JSONPObject;
 import com.nderitu.ecommerce.dto.AuthenticationRequest;
-import com.nderitu.ecommerce.dto.SignupRequest;
-import com.nderitu.ecommerce.dto.UserDto;
+import com.nderitu.ecommerce.dto.SignupRequestDTO;
+import com.nderitu.ecommerce.dto.UserResponseDTO;
 import com.nderitu.ecommerce.entity.User;
 import com.nderitu.ecommerce.repository.UserRepository;
 import com.nderitu.ecommerce.services.auth.AuthService;
@@ -75,7 +74,7 @@ public class AuthController {
 
     //endpoint for the  sign-up API
     @PostMapping("/sign-up")
-    public ResponseEntity<?> signupUser(@RequestBody SignupRequest signupRequest){
+    public ResponseEntity<?> signupUser(@RequestBody SignupRequestDTO signupRequest){
         /*ResponseEntity is a class that rep a HTTP Response,allowing to control the HTTP
         * header,body and status code*/
 
@@ -83,7 +82,7 @@ public class AuthController {
             return new ResponseEntity<>("User already exists", HttpStatus.NOT_ACCEPTABLE);
 //            the user has to choose another email
         }
-        UserDto userDto = authService.createUser(signupRequest);
+        UserResponseDTO userDto = authService.createUser(signupRequest);
         return new ResponseEntity<>(userDto, HttpStatus.OK);
     }}
 

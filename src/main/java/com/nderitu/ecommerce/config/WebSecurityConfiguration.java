@@ -14,11 +14,8 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
-import org.springframework.security.web.csrf.CookieCsrfTokenRepository;
 
-import static javax.management.Query.and;
-
-@Configuration
+@Configuration // tells Spring: "Hey, scan this class for factory methods."
 @EnableWebSecurity
 @RequiredArgsConstructor
 
@@ -29,11 +26,11 @@ public class WebSecurityConfiguration {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         /*security filter chain is a series of filters that intercept incoming HTTP requests and
-        * outgoing responses to enforce security measures.Ensures that only authorized users can
-        * access protected resources */
+         * outgoing responses to enforce security measures.Ensures that only authorized users can
+         * access protected resources */
         //todo configure with spring 3.0.0
 
-        return http    .csrf(AbstractHttpConfigurer::disable)/* Cross-Site Request Forgery(a type of website attack) where a malicious
+        return http.csrf(AbstractHttpConfigurer::disable)/* Cross-Site Request Forgery(a type of website attack) where a malicious
                     website tricks a browser to make an unintended HTTP request to another site where
                     the user is authenticated*/
                 .sessionManagement(httpSecuritySessionManagementConfigurer -> httpSecuritySessionManagementConfigurer.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
@@ -44,7 +41,8 @@ public class WebSecurityConfiguration {
         //todo research on this above part
     }
 
-    @Bean
+    @Bean /* tells Spring: "Run this method on startup, take the obj it returns
+    (new BCryptPasswordEncoder()), and keep it in your managed container under the type PasswordEncoder."*/
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
     }
@@ -54,7 +52,7 @@ public class WebSecurityConfiguration {
         return config.getAuthenticationManager();
     }
 
-    }
+}
 
 
 

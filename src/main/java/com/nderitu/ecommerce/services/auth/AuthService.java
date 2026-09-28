@@ -1,11 +1,10 @@
 package com.nderitu.ecommerce.services.auth;
 
-import com.nderitu.ecommerce.dto.SignupRequest;
-import com.nderitu.ecommerce.dto.UserDto;
+import com.nderitu.ecommerce.dto.SignupRequestDTO;
+import com.nderitu.ecommerce.dto.UserResponseDTO;
 
 public interface AuthService {
 
-    UserDto createUser(SignupRequest signupRequest);
+    UserResponseDTO createUser(SignupRequestDTO signupRequest);
 
-    Boolean hasUserWithEmail(String email);
 }
