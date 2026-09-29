@@ -10,9 +10,9 @@ import java.util.Optional;
 public interface CouponRepository extends JpaRepository<Coupon, Long> {
     //method signature to check if coupon exists by the code
 
-    boolean existsByCode(String code);
+    boolean existsByCouponCode(String couponCode);
 
-    Optional<Coupon> findByCode (String code);
+    Optional<Coupon> findByCouponCode(String couponCode);
 
 
 }
