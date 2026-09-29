@@ -10,5 +10,5 @@ import java.util.List;
 public interface ProductRepository extends JpaRepository <Product, Long> {
 //    searching a product by name
 
-    List<Product> findAllByNameContaining(String title);
+//    List<Product> findAllByNameContaining(String title);
 }
