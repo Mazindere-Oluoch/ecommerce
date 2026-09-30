@@ -11,6 +11,5 @@ import lombok.Setter;
 public class ErrorResponse {
     private int status;
     private String msg;
-    private String error;
 
 }
