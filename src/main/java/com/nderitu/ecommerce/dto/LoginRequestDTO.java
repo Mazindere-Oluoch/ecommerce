@@ -1,0 +1,16 @@
+package com.nderitu.ecommerce.dto;
+
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
+
+public record LoginRequestDTO(
+        @NotBlank(message = "Email is required")
+        @Email(message = "Enter valid email")
+        String email,
+
+        @NotBlank(message = "Password is required")
+        @Size(min = 4, message = "Password minimum length is 4 characters")
+        String password
+) {
+}
