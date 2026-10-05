@@ -1,10 +1,10 @@
 package com.nderitu.ecommerce.auth.service;
 
 import com.nderitu.ecommerce.auth.jwt.JwtUtil;
-import com.nderitu.ecommerce.dto.LoginRequestDTO;
-import com.nderitu.ecommerce.dto.LoginResponseDTO;
-import com.nderitu.ecommerce.dto.SignupRequestDTO;
-import com.nderitu.ecommerce.dto.UserResponseDTO;
+import com.nderitu.ecommerce.auth.dto.LoginRequestDTO;
+import com.nderitu.ecommerce.auth.dto.LoginResponseDTO;
+import com.nderitu.ecommerce.auth.dto.SignupRequestDTO;
+import com.nderitu.ecommerce.auth.dto.SignupResponseDTO;
 import com.nderitu.ecommerce.entity.User;
 import com.nderitu.ecommerce.enums.UserRole;
 import com.nderitu.ecommerce.exceptions.ConflictException;
@@ -30,7 +30,7 @@ public class AuthServiceImpl implements AuthService {
 
     @Transactional
     @Override
-    public UserResponseDTO createUser(SignupRequestDTO signupRequest) {
+    public SignupResponseDTO createUser(SignupRequestDTO signupRequest) {
         if (userRepository.existsByEmailIgnoreCase(signupRequest.email().trim())) {
             throw new ConflictException(signupRequest.email() + " already exists");
         }
@@ -70,8 +70,8 @@ public class AuthServiceImpl implements AuthService {
 
 
     //map Entity to Response DTO
-    private UserResponseDTO mapToUser(User user) {
-        return new UserResponseDTO(
+    private SignupResponseDTO mapToUser(User user) {
+        return new SignupResponseDTO(
                 user.getId(),
                 user.getEmail(),
                 user.getName(),
