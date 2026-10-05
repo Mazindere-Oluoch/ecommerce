@@ -1,4 +1,4 @@
-package com.nderitu.ecommerce.dto;
+package com.nderitu.ecommerce.auth.dto;
 
 import com.nderitu.ecommerce.enums.UserRole;
 
