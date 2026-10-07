@@ -5,6 +5,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.AuthenticationProvider;
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
@@ -32,6 +33,9 @@ public class SecurityConfig { //defines how spring security behave
 
     private final JwtRequestFilter jwtRequestFilter;
     private final UserDetailsService userDetailsService;
+    private static final String PRODUCTS_URL = "/api/v1/products/**";
+    private static final String CATEGORIES_URL = "/api/v1/categories/**";
+    private static final String ROLE_ADMIN = "ADMIN";
 
     @Value("${client.url}")
     private String clientAppUrl;
@@ -45,9 +49,29 @@ public class SecurityConfig { //defines how spring security behave
                 .csrf(AbstractHttpConfigurer::disable)
                 .cors(cors -> cors.configurationSource(corsConfigurationSource()))
                 .authorizeHttpRequests(auth -> auth
+                        // public endpoints
                         .requestMatchers("/api/v1/auth/**").permitAll()
-                        .requestMatchers("/api/v1/admin/**").hasRole("ADMIN")
-                        .requestMatchers("/api/v1/customer/**").hasRole("CUSTOMER")
+                        .requestMatchers(HttpMethod.GET, PRODUCTS_URL,
+                                CATEGORIES_URL,
+                                "/api/v1/reviews/**",
+                                "/api/v1/coupons/validate").permitAll() //todo check this coupon thing
+
+//                        customer endpoints
+                        .requestMatchers(
+                                "/api/v1/cart/**",
+                                "/api/v1/wishlist/**",
+                                "/api/v1/orders/**").hasRole("CUSTOMER")
+                                .requestMatchers(HttpMethod.POST, "/api/v1/reviews/**").hasRole("CUSTOMER")
+
+//                        admin endpoints
+                                .requestMatchers("/api/v1/admin/**").hasRole(ROLE_ADMIN)
+                                .requestMatchers(HttpMethod.POST, PRODUCTS_URL,
+                                        CATEGORIES_URL).hasRole(ROLE_ADMIN)
+                                .requestMatchers(HttpMethod.PUT, PRODUCTS_URL,
+                                        CATEGORIES_URL).hasRole(ROLE_ADMIN)
+                                .requestMatchers(HttpMethod.DELETE, PRODUCTS_URL,
+                                        CATEGORIES_URL).hasRole(ROLE_ADMIN)
+
                         .anyRequest().authenticated()
                 )
                 .sessionManagement(session -> session
