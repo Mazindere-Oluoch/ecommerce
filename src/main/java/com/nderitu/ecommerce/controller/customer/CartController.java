@@ -1,17 +1,5 @@
 package com.nderitu.ecommerce.controller.customer;
 
-import com.nderitu.ecommerce.dto.AddProductInCartDto;
-import com.nderitu.ecommerce.dto.OrderDto;
-import com.nderitu.ecommerce.dto.PlaceOrderDto;
-import com.nderitu.ecommerce.exceptions.ValidationException;
-import com.nderitu.ecommerce.services.customer.cart.CartService;
-import lombok.RequiredArgsConstructor;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
-
 //@RestController
 //@RequestMapping("/api/customer")
 //@RequiredArgsConstructor

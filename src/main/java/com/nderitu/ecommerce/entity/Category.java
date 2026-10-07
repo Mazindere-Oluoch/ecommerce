@@ -23,8 +23,9 @@ public class Category extends BaseEntity {
     @Column(name = "category_name", nullable = false, length = 100, unique = true)
     private String categoryName;
 
-    private String description;
+    @Column(name="category_desc")
+    private String categoryDescription;
 
-    @OneToMany(mappedBy = "category", fetch = FetchType.LAZY)
+    @OneToMany(mappedBy = "category", fetch = FetchType.LAZY) //inverse of M:1 with products
     private List<Product> products = new ArrayList<>();
 }
