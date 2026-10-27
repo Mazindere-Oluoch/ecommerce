@@ -28,7 +28,7 @@ public class ProductServiceImpl implements ProductService {
     public ProductDTO createProduct(ProductDTO productDto) {
         String productName = productDto.productName().trim();
         if (productRepository.existsByProductNameIgnoreCase(productName)) {
-            throw new ConflictException("Product '" + productName + " 'already exists ");
+            throw new ConflictException("Product '" + productName + "' already exists ");
         }
 
         Product product = toEntity(productDto);

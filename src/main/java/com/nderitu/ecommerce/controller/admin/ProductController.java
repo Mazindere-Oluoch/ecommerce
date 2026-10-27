@@ -2,6 +2,7 @@ package com.nderitu.ecommerce.controller.admin;
 
 import com.nderitu.ecommerce.dto.ProductDTO;
 import com.nderitu.ecommerce.service.ProductService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -27,6 +28,7 @@ public class ProductController {
 
     @PostMapping
     public ResponseEntity<ProductDTO> createProduct(
+            @Valid
             @RequestBody ProductDTO productDTO) {
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(productService.createProduct(productDTO));
@@ -34,6 +36,7 @@ public class ProductController {
 
     @PutMapping("/{id}")
     public ResponseEntity<ProductDTO> editProduct(
+            @Valid
             @PathVariable Long id,
             @RequestBody ProductDTO productDTO) {
         return ResponseEntity.ok(
