@@ -93,6 +93,7 @@ public class ProductServiceImpl implements ProductService {
             products = productRepository.findAll(pageable);
         } else {
             products = productRepository.findByProductNameContainingIgnoreCase(search.trim(), pageable);
+            log.info("Searching for product: '{}'", search);
         }
         return products.map(this::toDTO); //converts each entity into a DTO & preserves pagination metadata
     }
