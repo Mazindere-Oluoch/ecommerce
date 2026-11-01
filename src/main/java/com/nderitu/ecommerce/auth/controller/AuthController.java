@@ -19,7 +19,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RequiredArgsConstructor
 @RequestMapping("/api/v1/auth")
 @Slf4j
-public class AuthController {
+public class AuthController { //todo- handle token expiration
     private final AuthService authService;
     private int loginAttempts = 0;
 

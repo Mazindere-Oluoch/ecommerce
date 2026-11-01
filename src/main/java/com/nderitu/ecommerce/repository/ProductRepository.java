@@ -12,4 +12,6 @@ public interface ProductRepository extends JpaRepository <Product, Long> {
     Page<Product> findByProductNameContainingIgnoreCase(String search, Pageable page);
 
     boolean existsByProductNameIgnoreCase(String productName);
+
+    boolean existsByProductNameIgnoreCaseAndIdNot(String productName, Long id);
 }

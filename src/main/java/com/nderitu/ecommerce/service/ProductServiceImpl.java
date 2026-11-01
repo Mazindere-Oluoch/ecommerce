@@ -28,6 +28,7 @@ public class ProductServiceImpl implements ProductService {
     public ProductDTO createProduct(ProductDTO productDto) {
         String productName = productDto.productName().trim();
         if (productRepository.existsByProductNameIgnoreCase(productName)) {
+            log.warn("Attempted to add an existing product: {}", productName);
             throw new ConflictException("Product '" + productName + "' already exists ");
         }
 
@@ -66,6 +67,12 @@ public class ProductServiceImpl implements ProductService {
 
 
     public ProductDTO editProduct(Long productId, ProductDTO productDto) {
+        String productName = productDto.productName().trim();
+        if (productRepository.existsByProductNameIgnoreCaseAndIdNot(productName, productId)) {
+            log.warn("Attempted to update an existing product: {}", productName);
+            throw new ConflictException("Product '" + productName + "' already exists ");
+        }
+
         Product product = productRepository.findById(productId).orElseThrow(
                 () -> new ResourceNotFoundException("Product does not exist"));
 
