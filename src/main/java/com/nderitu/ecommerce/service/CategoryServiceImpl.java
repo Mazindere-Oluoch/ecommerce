@@ -23,7 +23,7 @@ public class CategoryServiceImpl implements CategoryService {
     public CategoryDTO createCategory(CategoryDTO categoryDto) {
         String categoryName = categoryDto.categoryName().trim();
         if (categoryRepository.existsByCategoryNameIgnoreCase(categoryName)) {
-            throw new ConflictException("Category " + categoryName + " already exists");
+            throw new ConflictException("Category '" + categoryName + "' already exists");
         }
 
         Category category = toEntity(categoryDto);
@@ -42,7 +42,7 @@ public class CategoryServiceImpl implements CategoryService {
                 .orElseThrow(() -> new ResourceNotFoundException("Category doesn't exist"));
 
         if (categoryRepository.existsByCategoryNameIgnoreCaseAndIdNot(categoryName, id)) {
-            throw new ConflictException("Category " + categoryName + " already exists");
+            throw new ConflictException("Category '" + categoryName + "' already exists");
         }
 
         category.setCategoryName(categoryName);
