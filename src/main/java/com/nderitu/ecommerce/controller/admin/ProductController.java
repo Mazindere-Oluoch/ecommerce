@@ -1,6 +1,9 @@
 package com.nderitu.ecommerce.controller.admin;
 
 import com.nderitu.ecommerce.dto.ProductDTO;
+import com.nderitu.ecommerce.dto.UploadUrlRequest;
+import com.nderitu.ecommerce.dto.UploadUrlResponseDTO;
+import com.nderitu.ecommerce.service.ImageStorageService;
 import com.nderitu.ecommerce.service.ProductService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -25,6 +28,7 @@ import org.springframework.web.bind.annotation.RestController;
 public class ProductController {
 
     private final ProductService productService;
+    private final ImageStorageService imageStorage;
 
     @PostMapping
     public ResponseEntity<ProductDTO> createProduct(
@@ -36,8 +40,8 @@ public class ProductController {
 
     @PutMapping("/{id}")
     public ResponseEntity<ProductDTO> editProduct(
-            @Valid
             @PathVariable Long id,
+            @Valid
             @RequestBody ProductDTO productDTO) {
         return ResponseEntity.ok(
                 productService.editProduct(id, productDTO));
@@ -56,5 +60,11 @@ public class ProductController {
         productService.deleteProduct(id);
         return ResponseEntity.noContent()
                 .build();
+    }
+
+    @PostMapping("/image-upload-url")
+    public ResponseEntity<UploadUrlResponseDTO> uploadUrl(@Valid
+                                                       @RequestBody UploadUrlRequest req) {
+        return ResponseEntity.ok(imageStorage.createUploadUrl(req.contentType()));
     }
 }

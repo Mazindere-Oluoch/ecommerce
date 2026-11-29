@@ -26,8 +26,8 @@ public class Product extends BaseEntity {
 
     private String description;
 
-    @Column(name = "product_img_url")
-    private String productImgUrl; //todo- store obj key instead of the full URL
+    @Column(name = "image_key")
+    private String imageKey;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "category_id", nullable = false)

@@ -1,9 +1,6 @@
 package com.nderitu.ecommerce.dto;
 
-import jakarta.validation.constraints.DecimalMin;
-import jakarta.validation.constraints.Min;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.*;
 import lombok.Builder;
 
 import java.math.BigDecimal;
@@ -23,12 +20,13 @@ public record ProductDTO(
         @NotBlank(message = "Description is required")
         String description,
 
-        String productImgUrl,
+        String productImgUrl, // for output/response
+        String productImgKey, // for input/request
 
         @NotNull(message = "Category is required")
         Long category,
 
         @NotNull(message = "Quantity is required")
-        @Min(value = 0, message = "Quantity must be non negative")
+        @Positive(message = "Quantity must be greater than 0")
         Long quantity) {
 }

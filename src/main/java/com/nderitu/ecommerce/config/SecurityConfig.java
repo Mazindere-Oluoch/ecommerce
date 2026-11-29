@@ -1,4 +1,4 @@
-package com.nderitu.ecommerce.auth.config;
+package com.nderitu.ecommerce.config;
 
 import com.nderitu.ecommerce.auth.jwt.JwtRequestFilter;
 import lombok.RequiredArgsConstructor;
