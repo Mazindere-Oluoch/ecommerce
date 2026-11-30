@@ -1,7 +1,7 @@
 package com.nderitu.ecommerce.controller.admin;
 
 import com.nderitu.ecommerce.dto.ProductDTO;
-import com.nderitu.ecommerce.dto.UploadUrlRequest;
+import com.nderitu.ecommerce.dto.UploadUrlRequestDTO;
 import com.nderitu.ecommerce.dto.UploadUrlResponseDTO;
 import com.nderitu.ecommerce.service.ImageStorageService;
 import com.nderitu.ecommerce.service.ProductService;
@@ -64,7 +64,7 @@ public class ProductController {
 
     @PostMapping("/image-upload-url")
     public ResponseEntity<UploadUrlResponseDTO> uploadUrl(@Valid
-                                                       @RequestBody UploadUrlRequest req) {
+                                                       @RequestBody UploadUrlRequestDTO req) {
         return ResponseEntity.ok(imageStorage.createUploadUrl(req.contentType()));
     }
 }
